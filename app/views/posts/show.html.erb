@@ -1,0 +1,24 @@
+<h1><%= @post.title %></h1>
+
+<p>投稿者：<%= @post.user.name %></p>
+
+<p>コメント：<%= @post.comment %></p>
+
+<p>お気に入り：<%= @post.favorites.count %></p>
+
+<% favorite = current_user.favorites.find_by(post: @post) %>
+
+<% if favorite %>
+  <%= button_to "♥ お気に入り解除",
+      favorite_path(favorite), method: :delete %>
+<% else %>
+  <%= button_to "♡ お気に入り登録",
+      favorites_path, params: { post_id: @post.id } %>
+<% end %>
+
+<% if @post.user == current_user %>
+  <p><%= link_to "編集", edit_post_path(@post) %></p>
+  <%= button_to "削除", post_path(@post), method: :delete %>
+<% end %>
+
+<p><%= link_to "投稿一覧に戻る", posts_path %></p>

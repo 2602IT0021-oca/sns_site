@@ -1,0 +1,11 @@
+<h1>SNS Site</h1>
+
+<p>ようこそ、SNSサイトへ！</p>
+
+<% if user_signed_in? %>
+  <%= link_to "マイページ", mypage_path %>
+  <%= link_to "投稿一覧", posts_path %>
+<% else %>
+  <%= link_to "サインアップ", new_user_registration_path %>
+  <%= link_to "ログイン", new_user_session_path %>
+<% end %>

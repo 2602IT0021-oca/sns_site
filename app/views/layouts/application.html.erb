@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>SNS Site</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <header>
+      <h2><%= link_to "SNS Site", root_path %></h2>
+
+      <nav>
+        <% if user_signed_in? %>
+          <%= link_to "マイページ", mypage_path %>
+          <%= link_to "投稿一覧", posts_path %>
+          <%= link_to "新規投稿", new_post_path %>
+          <%= link_to "お気に入り", favorites_path %>
+          <%= button_to "ログアウト", destroy_user_session_path,
+              method: :delete %>
+        <% else %>
+          <%= link_to "サインアップ", new_user_registration_path %>
+          <%= link_to "ログイン", new_user_session_path %>
+        <% end %>
+      </nav>
+    </header>
+
+    <main>
+      <p style="color: green;"><%= notice %></p>
+      <p style="color: red;"><%= alert %></p>
+
+      <%= yield %>
+    </main>
+  </body>
+</html>

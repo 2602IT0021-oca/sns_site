@@ -1,0 +1,26 @@
+<h1>投稿一覧</h1>
+
+<p><%= link_to "新規投稿", new_post_path %></p>
+
+<% @posts.each do |post| %>
+
+  <div class="post-card">
+    <h2><%= link_to post.title, post_path(post) %></h2>
+
+    <p>投稿者：<%= post.user.name %></p>
+    <p><%= post.comment %></p>
+
+    <p>お気に入り：<%= post.favorites.count %></p>
+
+    <% favorite = current_user.favorites.find_by(post: post) %>
+
+    <% if favorite %>
+      <%= button_to "♥ お気に入り解除",
+          favorite_path(favorite), method: :delete %>
+    <% else %>
+      <%= button_to "♡ お気に入り登録",
+          favorites_path, params: { post_id: post.id } %>
+    <% end %>
+  </div>
+
+<% end %>

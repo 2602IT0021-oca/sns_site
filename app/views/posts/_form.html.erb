@@ -1,0 +1,23 @@
+<%= form_with model: post do |form| %>
+
+  <% if post.errors.any? %>
+    <% post.errors.full_messages.each do |message| %>
+      <p style="color: red;"><%= message %></p>
+    <% end %>
+  <% end %>
+
+  <div>
+    <%= form.label :title, "タイトル" %><br>
+    <%= form.text_field :title %>
+  </div>
+
+  <div>
+    <%= form.label :comment, "コメント" %><br>
+    <%= form.text_area :comment %>
+  </div>
+
+  <div>
+    <%= form.submit "保存" %>
+  </div>
+
+<% end %>

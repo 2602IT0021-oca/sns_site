@@ -1,0 +1,14 @@
+<h1>マイページ</h1>
+
+<p>名前：<%= @user.name %></p>
+
+<p>メールアドレス：<%= @user.email %></p>
+
+<p>自己紹介：<%= @user.content %></p>
+
+<hr>
+
+<p><%= link_to "プロフィール編集", edit_mypage_path %></p>
+<p><%= link_to "新規投稿", new_post_path %></p>
+<p><%= link_to "投稿一覧", posts_path %></p>
+<p><%= link_to "お気に入り一覧", favorites_path %></p>
